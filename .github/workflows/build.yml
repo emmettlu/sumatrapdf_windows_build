@@ -54,6 +54,10 @@ jobs:
           ref: refs/tags/${{ env.PROJECT_VERSION }}
           path: ${{ env.PROJECT_PATH }}
 
+      - name: Apply SDK 19041 compatibility patch
+        working-directory: ${{ env.PROJECT_PATH }}
+        run: git apply --ignore-space-change ../patches/sdk-19041.patch
+
       - name: Build
         working-directory: ${{ env.PROJECT_PATH }}/vs2022
         run: |

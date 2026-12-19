@@ -1,0 +1,15 @@
+diff --git a/src/utils/WinDynCalls.cpp b/src/utils/WinDynCalls.cpp
+index 665880b..8b04f25 100644
+--- a/src/utils/WinDynCalls.cpp
++++ b/src/utils/WinDynCalls.cpp
+@@ -196,7 +196,9 @@ HRESULT SetWindowAttribute(HWND hwnd, DWORD dwAttribute, void* pvAttribute, DWOR
+
+ // https://stackoverflow.com/questions/39261826/change-the-color-of-the-title-bar-caption-of-a-win32-application
+ HRESULT SetCaptionColor(HWND hwnd, COLORREF col) {
+-    return SetWindowAttribute(hwnd, DWMWINDOWATTRIBUTE::DWMWA_CAPTION_COLOR, &col, sizeof(col));
++    // DWMWA_CAPTION_COLOR is absent from SDK 19041.
++    constexpr DWORD captionColor = 35;
++    return SetWindowAttribute(hwnd, captionColor, &col, sizeof(col));
+ }
+
+ }; // namespace dwm
