@@ -31,6 +31,9 @@ jobs:
           git config --system core.longpaths true || exit /b 1
           reg add HKLM\SYSTEM\CurrentControlSet\Control\FileSystem /v LongPathsEnabled /t REG_DWORD /d 1 /f
 
+      - name: Check out build configuration
+        uses: actions/checkout@v6
+
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v3
         with:
